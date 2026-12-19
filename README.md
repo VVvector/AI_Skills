@@ -8,8 +8,7 @@
 |-------|------|
 | [git-toolbox](./git-toolbox/SKILL.md) | 封装 git-toolbox 脚本工具集，提供 Git 仓库查询、差异对比、文件搜索、blame 追溯等能力。当用户需要查看 commit、diff、grep、文件列表或追溯代码修改时调用。 |
 | [ast-context-prefetch](./ast-context-prefetch/SKILL.md) | 基于 AST/tree-sitter 的动态 context 预取，用于 LLM 代码审查（diff → AST 符号提取 → git grep → 评分渲染）。在构建 patch 审查的 prefetch_context 或移植预取流水线时调用。 |
-| [code-review](./code-review/SKILL.md) | 以共享心智模型为核心的代码评审工作法，覆盖 PR 准备、评审反馈、以及为 AI/agent 生成代码建立 intent-first 评审体系。附带变更规模检查与历史评审评论规则挖掘脚本。 |
-| [patch-review](./patch-review/SKILL.md) | 对具体 diff / commit / PR 做多阶段深度评审（planning → 正交分析 → verification → post-verification → report），内置误报治理、证据链与严重度校准，产出结构化 findings 与内联评审报告。 |
+| [code-review-playbook](./code-review-playbook/SKILL.md) | 代码评审统一工作法：双层主体（agent 执行 / 人类决策）+ 单条流水线，覆盖 PR 准备、具体 diff/commit/PR 的多阶段深度审查、误报治理与严重度校准、以及 intent-first 团队体系建设；附带规模检查、阶段规划、findings 校验、评论规则挖掘四个脚本。由原 `code-review` 与 `patch-review` 融合而成（旧版见 commit `6276659`）。 |
 
 ## 使用方式
 

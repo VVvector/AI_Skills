@@ -1,11 +1,12 @@
 {
-  "name": "patch-review findings protocol",
+  "name": "code-review-playbook findings protocol",
   "note": "Self-describing protocol, not a formal JSON Schema. scripts/validate_findings.py implements the rules listed under 'validation_rules'.",
   "core_stages": ["goal", "implementation", "execution-flow"],
   "optional_stages": ["resources", "locking", "security", "performance", "hardware"],
   "severity_levels": ["Critical", "High", "Medium", "Low"],
+  "finding_classes": ["CORRECTNESS", "RULE"],
   "sides": ["PARENT", "REVISION"],
-  "signal_reasons": ["mixed_signals", "speculative_dismissal", "speculative_concern", "series_interaction"],
+  "signal_reasons": ["mixed_signals", "speculative_dismissal", "speculative_concern", "series_interaction", "human_decision"],
   "location": {
     "required": ["file", "function_or_symbol", "line", "code_snippet", "side", "why_this_location_matters"],
     "properties": {
@@ -27,8 +28,8 @@
     "dismissed_concerns": "array of concern with concrete counter-evidence code snippet in reasoning"
   },
   "consolidated_output": {
-    "findings": "array of finding: id, source_ids, type, reasoning, severity, severity_explanation, speculative (optional), preexisting, locations",
-    "inconclusive_concerns": "array of item: id, source_ids, type, reasoning, signal_reason, preexisting, locations",
+    "findings": "array of finding: id, source_ids, class (CORRECTNESS|RULE), type, reasoning, severity, severity_explanation, speculative (optional), preexisting, locations",
+    "inconclusive_concerns": "array of item: id, source_ids, type, reasoning, signal_reason, preexisting, locations; use signal_reason=human_decision for items escalated to the L2 decision track",
     "dismissed_concerns": "array of item: id, source_ids, type, reasoning, preexisting, locations",
     "severity_explanation": "must open with three dimensions: consequence/blast radius, actor/privilege/boundary, likelihood/preconditions/confidence"
   },
@@ -38,6 +39,7 @@
     "In consolidated output, every item needs a non-empty source_ids array",
     "Every input C*/D* id (when --inputs is given) must appear in at least one source_ids",
     "findings severity must be one of severity_levels and must have severity_explanation",
+    "findings class must be CORRECTNESS or RULE; DECISION is never a finding class",
     "speculative:true findings must have severity Medium or Low",
     "preexisting must be boolean",
     "location.side must be PARENT or REVISION; location.line must be integer or null",

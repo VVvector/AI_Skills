@@ -2,6 +2,8 @@
 
 来源：Sashiko `src/workflows/gcc_patch_review.rs:232-267`（`STAGE_VERIFICATION_INSTRUCTION`）、`:1015-1037`（阶段 user prompt）、`projects/linux/prompts/false-positive-guide.md`、`projects/*/prompts/severity.md`。
 
+本文件是 `SKILL.md` Mode B / Stage 3 的**执行细节**：全局原则（证据等级、直接陈述、不可判断确定性事务、双层交付）以 `SKILL.md` Core Principles 为唯一定义，此处只给出算法、准入条件与清单，不重复原则全文。
+
 ## 1. 核心原则（改变偏置）
 
 > It is critical this prompt is fully processed in a careful, systematic way.

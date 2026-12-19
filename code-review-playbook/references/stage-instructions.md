@@ -21,13 +21,10 @@ concerns.
 {项目评审宪法 / 团队不变量 / 适用的 maintainer notes}
 </review_guidelines>
 
-Source code at Target (and Baseline) is authoritative. Background notes and
-commit messages are context only, and must never be used to justify, excuse,
-or dismiss a suspected defect.
-
 Target Commit: {sha}   Baseline: {sha}
-Never vibe-guess build, compilation, type-check, lint, or format results:
-those belong to deterministic tools.
+Apply the evidence hierarchy and hard boundaries from SKILL.md Core
+Principles 4 and 7: source code is authoritative, background text cannot
+excuse a defect, and build/lint/format results belong to deterministic tools.
 </system>
 
 <user>

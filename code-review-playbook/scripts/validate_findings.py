@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the patch-review findings protocol.
+"""Validate the code-review-playbook findings protocol.
 
 Pure standard library. Output is ASCII to avoid Windows console encoding issues.
 Exit code 1 on any FAIL; warnings do not fail unless --strict is given.
@@ -11,8 +11,9 @@ import sys
 
 ARRAYS = ["findings", "inconclusive_concerns", "dismissed_concerns"]
 SEVERITIES = ["Critical", "High", "Medium", "Low"]
+CLASSES = ["CORRECTNESS", "RULE"]
 SIDES = ["PARENT", "REVISION"]
-SIGNALS = ["mixed_signals", "speculative_dismissal", "speculative_concern", "series_interaction"]
+SIGNALS = ["mixed_signals", "speculative_dismissal", "speculative_concern", "series_interaction", "human_decision"]
 LOC_FIELDS = ["file", "function_or_symbol", "line", "code_snippet", "side", "why_this_location_matters"]
 
 
@@ -100,6 +101,9 @@ def check_item(rep, item, where, consolidated):
 
 
 def check_finding(rep, item, where):
+    cls = item.get("class")
+    if cls not in CLASSES:
+        rep.fail("{}: class must be CORRECTNESS or RULE (DECISION belongs to the L2 decision track, not findings)".format(where))
     sev = item.get("severity")
     if sev not in SEVERITIES:
         rep.fail("{}: severity must be one of {} (got {})".format(where, SEVERITIES, sev))
@@ -135,7 +139,7 @@ def check_dismissal(rep, item, where, input_ids):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Validate patch-review findings JSON")
+    ap = argparse.ArgumentParser(description="Validate code-review-playbook findings JSON")
     ap.add_argument("path", nargs="?", help="consolidated JSON file (or use --stdin)")
     ap.add_argument("--stdin", action="store_true", help="read JSON from stdin")
     ap.add_argument("--inputs", help="stage-output JSON to check lineage coverage against")
