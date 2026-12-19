@@ -1,0 +1,47 @@
+{
+  "name": "patch-review findings protocol",
+  "note": "Self-describing protocol, not a formal JSON Schema. scripts/validate_findings.py implements the rules listed under 'validation_rules'.",
+  "core_stages": ["goal", "implementation", "execution-flow"],
+  "optional_stages": ["resources", "locking", "security", "performance", "hardware"],
+  "severity_levels": ["Critical", "High", "Medium", "Low"],
+  "sides": ["PARENT", "REVISION"],
+  "signal_reasons": ["mixed_signals", "speculative_dismissal", "speculative_concern", "series_interaction"],
+  "location": {
+    "required": ["file", "function_or_symbol", "line", "code_snippet", "side", "why_this_location_matters"],
+    "properties": {
+      "file": "path relative to repository root",
+      "function_or_symbol": "function, method, struct, or symbol name",
+      "line": "integer or null when unknown; never invented",
+      "code_snippet": "minimal snippet showing the defect, guard, or trigger",
+      "side": "PARENT (baseline) or REVISION (after change)",
+      "why_this_location_matters": "why this is the trigger, defect, or missing guard"
+    }
+  },
+  "concern": {
+    "required": ["id", "stage", "type", "reasoning", "preexisting", "locations"],
+    "id": "C1..Cn for concerns, D1..Dn for dismissed_concerns, unique across all inputs",
+    "reasoning": "trigger condition + verified code facts + why no structural prevention exists"
+  },
+  "stage_output": {
+    "concerns": "array of concern",
+    "dismissed_concerns": "array of concern with concrete counter-evidence code snippet in reasoning"
+  },
+  "consolidated_output": {
+    "findings": "array of finding: id, source_ids, type, reasoning, severity, severity_explanation, speculative (optional), preexisting, locations",
+    "inconclusive_concerns": "array of item: id, source_ids, type, reasoning, signal_reason, preexisting, locations",
+    "dismissed_concerns": "array of item: id, source_ids, type, reasoning, preexisting, locations",
+    "severity_explanation": "must open with three dimensions: consequence/blast radius, actor/privilege/boundary, likelihood/preconditions/confidence"
+  },
+  "validation_rules": [
+    "All three output arrays must exist and be arrays",
+    "Every item needs a non-empty id, stage or source_ids, type, reasoning, and locations array",
+    "In consolidated output, every item needs a non-empty source_ids array",
+    "Every input C*/D* id (when --inputs is given) must appear in at least one source_ids",
+    "findings severity must be one of severity_levels and must have severity_explanation",
+    "speculative:true findings must have severity Medium or Low",
+    "preexisting must be boolean",
+    "location.side must be PARENT or REVISION; location.line must be integer or null",
+    "ids must be unique across all output items",
+    "An input id that begins with C must never appear as the id of a dismissed_concerns item (CRITICAL INVARIANT)"
+  ]
+}
